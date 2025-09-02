@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Actitudes de los Seguidores de Jesús — Lucas 12</title>
+  <style>
+    :root{
+      --bg1: #0f172a; /* slate-900 */
+      --bg2: #1e293b; /* slate-800 */
+      --accent: #22c55e; /* green-500 */
+      --accent-2: #60a5fa; /* blue-400 */
+      --card: rgba(255,255,255,0.08);
+      --card-2: rgba(255,255,255,0.12);
+      --text: #e5e7eb; /* slate-200 */
+      --muted: #a1a1aa; /* zinc-400 */
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --ok: #22c55e;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 10% -20%, rgba(99,102,241,0.25), transparent 60%),
+        radial-gradient(1200px 600px at 90% 10%, rgba(34,197,94,0.25), transparent 60%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+    }
+
+    /* Header fijo */
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(2,6,23,.6);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .topbar-inner{display:flex; align-items:center; justify-content:space-between; max-width:1100px; margin:0 auto; padding:14px 20px;}
+    .brand{display:flex; align-items:center; gap:12px;}
+    .logo{
+      width:52px; height:52px; border-radius:50%;
+     
+      display:grid; place-items:center; color:white; font-weight:900; box-shadow: var(--shadow);
+    }
+    .brand h1{font-size:18px; margin:0; letter-spacing:.3px;}
+    .link-discipulado{color:var(--text); text-decoration:none; font-weight:600; padding:10px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.05);}    
+    .link-discipulado:hover{background:rgba(255,255,255,.12)}
+
+    main{max-width:1100px; margin:24px auto 120px; padding:0 20px;}
+
+    .hero{display:grid; gap:12px; padding:22px; border-radius:var(--radius); background:var(--card); box-shadow: var(--shadow);}
+    .hero h2{margin:0; font-size:28px;}
+    .hero p{margin:0; color:var(--muted)}
+
+    .grid{display:grid; grid-template-columns: 1fr; gap:18px; margin-top:22px;}
+    @media (min-width: 900px){ .grid{grid-template-columns: 1fr 1fr;} }
+
+    .card{background:var(--card); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); padding:18px 18px 10px; box-shadow:var(--shadow)}
+    .card h3{margin-top:0;}
+    .pill{display:inline-block; padding:6px 10px; border-radius:999px; font-size:12px; border:1px solid rgba(255,255,255,.16); color:#c7d2fe; margin-bottom:8px;}
+
+    .content{color:#e9eef5; line-height:1.6}
+    .content p{margin:.3rem 0 .8rem}
+    .content ul{margin:.4rem 0 .8rem; padding-left:1.1rem}
+
+    .quiz{margin-top:14px; padding-top:12px; border-top:1px dashed rgba(255,255,255,.15)}
+    .q{margin:14px 0; padding:12px; background:var(--card-2); border-radius:14px;}
+    .q h4{margin:0 0 8px; font-size:16px}
+    .q .options{display:grid; gap:6px; margin-top:8px}
+    .q label{display:flex; gap:10px; align-items:flex-start; padding:8px 10px; border:1px solid rgba(255,255,255,.1); border-radius:12px; cursor:pointer;}
+    .q input[type="text"], .q input[type="search"]{width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.06); color:var(--text)}
+
+    .section-title{display:flex; align-items:center; gap:10px;}
+    .badge{padding:6px 10px; border-radius:10px; font-size:12px; background:rgba(34,197,94,.18); border:1px solid rgba(34,197,94,.35);}
+
+    /* .progress-wrap{position:sticky; top:64px; z-index:40; margin:16px 0; padding:12px 16px; border-radius:14px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); display:flex; gap:16px; align-items:center} */
+     .progress-wrap{position:fixed; top:64px; z-index:60;  margin:0; padding:12px 16px; border-radius:14px; background:rgba(15,23,42,.9); border:1px solid rgba(255,255,255,.08); display:flex;  border-bottom:1px solid rgba(255,255,255,.12); gap:16px; align-items:center}
+    .progress{flex:1; height:10px; background:rgba(255,255,255,.08); border-radius:999px; overflow:hidden}
+    .progress{flex:1; height:10px; background:rgba(255,255,255,.08); border-radius:999px; overflow:hidden}
+    .progress > span{display:block; height:100%; width:0%; background:linear-gradient(90deg, var(--accent), var(--accent-2)); transition:width .25s ease}
+    .progress-label{font-size:12px; color:var(--muted)}
+
+    /* Botón Finalizar fijo */
+    .floating{
+      position:fixed; right:20px; bottom:20px; z-index:60; display:flex; gap:10px; align-items:center;
+      backdrop-filter: blur(6px);
+    }
+    .btn{
+      padding:14px 18px; border-radius:14px; font-weight:800; letter-spacing:.4px; text-transform:uppercase; border:none; cursor:pointer; box-shadow:var(--shadow);
+      background: linear-gradient(90deg, var(--accent), var(--accent-2)); color:#0b1220;
+    }
+    .btn:disabled{opacity:.5; cursor:not-allowed}
+
+    .toast{position:fixed; left:50%; transform:translateX(-50%); bottom:90px; background:rgba(2,6,23,.9); border:1px solid rgba(255,255,255,.1); padding:14px 18px; border-radius:12px; display:none}
+
+    .result-modal{position:fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:70;}
+    .result-backdrop{position:absolute; inset:0; background:rgba(2,6,23,.7); backdrop-filter: blur(4px);}
+    .result-card{position:relative; z-index:1; width:min(680px, 92vw); background:var(--card); border:1px solid rgba(255,255,255,.1); border-radius:22px; padding:22px; box-shadow:var(--shadow)}
+    .result-card h3{margin-top:0}
+    .result-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+    @media (max-width: 640px){ .result-grid{grid-template-columns:1fr} }
+    .kpi{background:var(--card-2); border:1px solid rgba(255,255,255,.12); border-radius:16px; padding:14px; text-align:center}
+    .kpi .big{font-size:36px; font-weight:900}
+    .kpi p{margin:6px 0 0; color:var(--muted)}
+
+    .footer{margin:26px 0 8px; text-align:center; color:var(--muted); font-size:12px}
+  </style>
+</head>
+<body>
+  <!-- Header fijo con logo a la izquierda y enlace a la derecha -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo" aria-label="Logo">
+          <!-- Pequeño ícono (cruz) -->
+           <img src="/logo1.png" alt=""  width="100" height="100" style="position: absolute; margin-left: 20px; margin-top: 10px;">
+        </div>
+        
+      </div>
+      <a class="link-discipulado" href="https://cristianarehobot.github.io/Discipulado/MenuDisipulados.html" target="_blank" title="Regresar al discipulado">Regresar al discipulado</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Actitudes de los Seguidores de Jesús</h2>
+      <p>Basado en Lucas 12. Lee cada tema y responde las preguntas al final. Al terminar presiona <strong>Finalizar</strong> para ver tu resultado.</p>
+      <div class="progress-wrap" aria-label="Progreso del cuestionario">
+        <div class="progress"><span id="progressBar"></span></div>
+        <div class="progress-label"><span id="answeredCount">0</span>/<span id="totalCount">0</span> respondidas</div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <!-- TEMA 1 -->
+      <article class="card" id="tema1">
+        <div class="section-title">
+          <span class="pill">Tema 1</span>
+          <h3>Actitudes de los seguidores de Jesús (Lc 12:1–12)</h3>
+        </div>
+        <div class="content">
+          <ul>
+            <li><strong>Cuidado con la hipocresía</strong> (12:1–3): se difunde como la levadura; Dios revelará lo oculto.</li>
+            <li><strong>No temer la persecución</strong> (12:4–5): los hombres sólo pueden matar el cuerpo; Dios tiene la última palabra.</li>
+            <li><strong>Gran valor ante Dios</strong> (12:6–7): Él te conoce y cuida; no te olvida.</li>
+            <li><strong>Buena confesión</strong> (12:8–10): confesar a Jesús delante de los hombres; evitar negar a Cristo.</li>
+            <li><strong>Ayuda del Espíritu Santo</strong> (12:11–12): Él da palabras en el momento necesario.</li>
+          </ul>
+        </div>
+
+        <div class="quiz" data-section="1">
+          <!-- 5 de opción múltiple -->
+          <div class="q" data-type="mc" data-answer="B">
+            <h4>1) Según Lc 12:1–3, ¿con qué compara Jesús la hipocresía?</h4>
+            <div class="options">
+              <label><input type="radio" name="t1q1" value="A"> A) La sal</label>
+              <label><input type="radio" name="t1q1" value="B"> B) La levadura</label>
+              <label><input type="radio" name="t1q1" value="C"> C) La luz</label>
+              <label><input type="radio" name="t1q1" value="D"> D) El aceite</label>
+            </div>
+          </div>
+          <div class="q" data-type="mc" data-answer="B">
+            <h4>2) ¿Qué pueden hacer los perseguidores según Lc 12:4–5?</h4>
+            <div class="options">
+              <label><input type="radio" name="t1q2" value="A"> A) Quitar la salvación</label>
+              <label><input type="radio" name="t1q2" value="B"> B) Matar el cuerpo</label>
+              <label><input type="radio" name="t1q2" value="C"> C) Borrar tu nombre</label>
+              <label><input type="radio" name="t1q2" value="D"> D) Nada</label>
+            </div>
+          </div>
+          <div class="q" data-type="mc" data-answer="B">
+            <h4>3) Lc 12:6–7 enseña que Dios…</h4>
+            <div class="options">
+              <label><input type="radio" name="t1q3" value="A"> A) Se olvida a veces</label>
+              <label><input type="radio" name="t1q3" value="B"> B) Conoce hasta los cabellos de tu cabeza</label>
+              <label><input type="radio" name="t1q3" value="C"> C) Sólo cuida a los fuertes</label>
+              <label><input type="radio" name="t1q3" value="D"> D) No cuenta con los pequeños</label>
+            </div>
+          </div>
+          <div class="q" data-type="mc" data-answer="B">
+            <h4>4) ¿Qué significa negar a Jesús, según 12:8–10?</h4>
+            <div class="options">
+              <label><input type="radio" name="t1q4" value="A"> A) Negarlo sólo en el corazón</label>
+              <label><input type="radio" name="t1q4" value="B"> B) Negarlo delante de los hombres</label>
+              <label><input type="radio" name="t1q4" value="C"> C) Dudar en privado</label>
+              <label><input type="radio" name="t1q4" value="D"> D) Guardar silencio siempre</label>
+            </div>
+          </div>
+          <div class="q" data-type="mc" data-answer="A">
+            <h4>5) ¿Quién ayuda con qué decir en momentos de prueba (12:11–12)?</h4>
+            <div class="options">
+              <label><input type="radio" name="t1q5" value="A"> A) El Espíritu Santo</label>
+              <label><input type="radio" name="t1q5" value="B"> B) Los ángeles</label>
+              <label><input type="radio" name="t1q5" value="C"> C) Los amigos</label>
+              <label><input type="radio" name="t1q5" value="D"> D) El sumo sacerdote</label>
+            </div>
+          </div>
+          <!-- 2 de completar -->
+          <div class="q" data-type="text" data-answer="hipocresia|hipocresía">
+            <h4>6) Completa: “Guárdense de la __________ de los fariseos”.</h4>
+            <input type="text" name="t1q6" placeholder="Escribe aquí" />
+          </div>
+          <div class="q" data-type="text" data-answer="espiritu santo|espíritu santo">
+            <h4>7) Escribe quién da las palabras en momentos de prueba: “El ________ ________”.</h4>
+            <input type="text" name="t1q7" placeholder="Escribe aquí" />
+          </div>
+        </div>
+      </article>
+
+      <!-- TEMA 2 -->
+      <article class="card" id="tema2">
+        <div class="section-title">
+          <span class="pill">Tema 2</span>
+          <h3>Actitudes sobre los bienes materiales (Lc 12:13–34)</h3>
+        </div>
+        <div class="content">
+          <ul>
+            <li><strong>Guardarse de la codicia</strong>: la vida no consiste en tener; la codicia es idolatría.</li>
+            <li><strong>El rico insensato</strong>: hizo planes para este mundo, pero no para la eternidad.</li>
+            <li><strong>No preocuparse</strong>: la preocupación no añade nada; el Padre cuida.</li>
+            <li><strong>Buscar primero el Reino</strong>: sustituir la ansiedad por la prioridad del Reino.</li>
+            <li><strong>Generosidad</strong>: dar es antídoto a la avaricia y señal de discipulado.</li>
+          </ul>
+        </div>
+
+        <div class="quiz" data-section="2">
+          <!-- 5 de opción múltiple -->
+          <div class="q" data-type="mc" data-answer="C">
+            <h4>1) Según Col 3:5, la codicia es…</h4>
+            <div class="options">
+              <label><input type="radio" name="t2q1" value="A"> A) Una virtud</label>
+              <label><input type="radio" name="t2q1" value="B"> B) Un simple defecto</label>
+              <label><input type="radio" name="t2q1" value="C"> C) Idolatría</label>
+              <label><input type="radio" name="t2q1" value="D"> D) Prudencia</label>
+            </div>
+          </div>
+          <div class="q" data-type="mc" data-answer="C">
+            <h4>2) ¿Qué le faltó al rico insensato?</h4>
+            <div class="options">
+              <label><input type="radio" name="t2q2" value="A"> A) Ahorrar más</label>
+              <label><input type="radio" name="t2q2" value="B"> B) Un seguro</label>
+              <label><input type="radio" name="t2q2" value="C"> C) Preparación para la eternidad</label>
+              <label><input type="radio" name="t2q2" value="D"> D) Tener amigos</label>
+            </div>
+          </div>
+          <div class="q" data-type="mc" data-answer="B">
+            <h4>3) ¿Qué logra la preocupación?</h4>
+            <div class="options">
+              <label><input type="radio" name="t2q3" value="A"> A) Aumenta nuestra fe</label>
+              <label><input type="radio" name="t2q3" value="B"> B) Nada</label>
+              <label><input type="radio" name="t2q3" value="C"> C) Mejora la salud</label>
+              <label><input type="radio" name="t2q3" value="D"> D) Alarga la vida</label>
+            </div>
+          </div>
+          <div class="q" data-type="mc" data-answer="A">
+            <h4>4) ¿Con qué se debe sustituir la preocupación?</h4>
+            <div class="options">
+              <label><input type="radio" name="t2q4" value="A"> A) Buscar primero el Reino de Dios</label>
+              <label><input type="radio" name="t2q4" value="B"> B) Más trabajo</label>
+              <label><input type="radio" name="t2q4" value="C"> C) Entretenimiento</label>
+              <label><input type="radio" name="t2q4" value="D"> D) Comparaciones</label>
+            </div>
+          </div>
+          <div class="q" data-type="mc" data-answer="B">
+            <h4>5) Dar a los necesitados es señal de…</h4>
+            <div class="options">
+              <label><input type="radio" name="t2q5" value="A"> A) Codicia</label>
+              <label><input type="radio" name="t2q5" value="B"> B) Discipulado genuino</label>
+              <label><input type="radio" name="t2q5" value="C"> C) Orgullo</label>
+              <label><input type="radio" name="t2q5" value="D"> D) Temor</label>
+            </div>
+          </div>
+          <!-- 2 de completar -->
+          <div class="q" data-type="text" data-answer="abundancia">
+            <h4>6) Completa: “La vida del hombre no consiste en la ________ de los bienes que posee”.</h4>
+            <input type="text" name="t2q6" placeholder="Escribe aquí" />
+          </div>
+          <div class="q" data-type="text" data-answer="dar|generosidad|dar generosamente">
+            <h4>7) Escribe el antídoto que Jesús presenta contra la avaricia.</h4>
+            <input type="text" name="t2q7" placeholder="Escribe aquí" />
+          </div>
+        </div>
+      </article>
+
+      <!-- TEMA 3 -->
+      <article class="card" id="tema3">
+        <div class="section-title">
+          <span class="pill">Tema 3</span>
+          <h3>Actitudes ante el regreso de Jesús (Lc 12:35–59)</h3>
+        </div>
+        <div class="content">
+          <ul>
+            <li><strong>Listos y velando</strong> (35–40): vivir en preparación constante.</li>
+            <li><strong>Buenos administradores</strong> (41–48): mayordomos fieles y sabios.</li>
+            <li><strong>Fuego y división</strong> (49–53): su venida purifica y define lealtades.</li>
+            <li><strong>Discernir los tiempos</strong> (54–56): entender el momento presente.</li>
+            <li><strong>Estar bien con Dios ahora</strong> (57–59): reconciliarse antes del juicio.</li>
+          </ul>
+        </div>
+
+        <div class="quiz" data-section="3">
+          <!-- 5 de opción múltiple -->
+          <div class="q" data-type="mc" data-answer="A">
+            <h4>1) ¿Cómo deben estar los siervos ante el regreso del Señor?</h4>
+            <div class="options">
+              <label><input type="radio" name="t3q1" value="A"> A) Ceñidos y con las lámparas encendidas</label>
+              <label><input type="radio" name="t3q1" value="B"> B) Durmiendo confiados</label>
+              <label><input type="radio" name="t3q1" value="C"> C) Acumulando riquezas</label>
+              <label><input type="radio" name="t3q1" value="D"> D) Fijando fechas</label>
+            </div>
+          </div>
+          <div class="q" data-type="mc" data-answer="D">
+            <h4>2) ¿Qué caracteriza al mal mayordomo?</h4>
+            <div class="options">
+              <label><input type="radio" name="t3q2" value="A"> A) Ora sin cesar</label>
+              <label><input type="radio" name="t3q2" value="B"> B) Sirve con humildad</label>
+              <label><input type="radio" name="t3q2" value="C"> C) Es vigilante</label>
+              <label><input type="radio" name="t3q2" value="D"> D) Maltrata a otros y se entrega a placeres</label>
+            </div>
+          </div>
+          <div class="q" data-type="mc" data-answer="B">
+            <h4>3) Según 12:49–53, Jesús trae…</h4>
+            <div class="options">
+              <label><input type="radio" name="t3q3" value="A"> A) Sólo paz</label>
+              <label><input type="radio" name="t3q3" value="B"> B) Fuego y división</label>
+              <label><input type="radio" name="t3q3" value="C"> C) Riqueza</label>
+              <label><input type="radio" name="t3q3" value="D"> D) Una nueva ley civil</label>
+            </div>
+          </div>
+          <div class="q" data-type="mc" data-answer="C">
+            <h4>4) ¿Qué pide Jesús respecto de los tiempos?</h4>
+            <div class="options">
+              <label><input type="radio" name="t3q4" value="A"> A) Ignorarlos</label>
+              <label><input type="radio" name="t3q4" value="B"> B) Especular fechas</label>
+              <label><input type="radio" name="t3q4" value="C"> C) Discernir el tiempo presente</label>
+              <label><input type="radio" name="t3q4" value="D"> D) Temer a todo</label>
+            </div>
+          </div>
+          <div class="q" data-type="mc" data-answer="A">
+            <h4>5) ¿Cuándo es el momento para estar bien con Dios?</h4>
+            <div class="options">
+              <label><input type="radio" name="t3q5" value="A"> A) Ahora, antes del juicio</label>
+              <label><input type="radio" name="t3q5" value="B"> B) Mañana</label>
+              <label><input type="radio" name="t3q5" value="C"> C) Cuando me sienta listo</label>
+              <label><input type="radio" name="t3q5" value="D"> D) En el juicio final</label>
+            </div>
+          </div>
+          <!-- 2 de completar -->
+          <div class="q" data-type="text" data-answer="cenidos lamparas|ceñidos lámparas|ceñidos y lamp|ceñidos y lámparas|ceñidos, lamparas|ceñidos, lámparas">
+            <h4>6) Completa: “Estén ________ y con las ________ encendidas”.</h4>
+            <input type="text" name="t3q6" placeholder="Escribe aquí" />
+          </div>
+          <div class="q" data-type="text" data-answer="mayordomo fiel y sabio|mayordomo fiel y prudente|mayordomo fiel|fiel y sabio">
+            <h4>7) Escribe el cargo que describe nuestra responsabilidad ante Dios: “________ fiel y ________”.</h4>
+            <input type="text" name="t3q7" placeholder="Escribe aquí" />
+          </div>
+        </div>
+      </article>
+    </div>
+    <div>
+      <p style="margin-bottom: 60px; font-weight: bold;">Luego que presiones "Finalizar" toma un capture y enviamelo con los resultados</p>
+    </div>
+
+    <p class="footer">© Tu Iglesia — Material de discipulado basado en Lucas 12</p>
+  </main>
+
+  <!-- Botón Finalizar -->
+  <div class="floating">
+    <button id="finalizarBtn" class="btn">Finalizar</button>
+  </div>
+
+  <div class="toast" id="toast">Responde todas las preguntas antes de finalizar.</div>
+
+  <!-- Modal Resultado -->
+  <div class="result-modal" id="resultModal" aria-modal="true" role="dialog">
+    <div class="result-backdrop"></div>
+    <div class="result-card">
+      <h3>Resultado</h3>
+      <div class="result-grid">
+        <div class="kpi"><div class="big" id="scorePercent">0%</div><p>Puntuación (0–100)</p></div>
+        <div class="kpi"><div class="big" id="scoreTen">0.0</div><p>Nota (0–10)</p></div>
+        <div class="kpi"><div class="big" id="categoria">—</div><p>Categoría</p></div>
+        <div class="kpi"><div class="big" id="aciertos">0/0</div><p>Respuestas correctas</p></div>
+      </div>
+      <div style="margin-top:14px; color:var(--muted); font-size:14px">
+        <p><strong>Criterio:</strong> Aprobado ≥ 5.0 · Notable ≥ 7.0 · Sobresaliente ≥ 8.0</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Utilidades
+    const strip = (s='') => s.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'').replace(/[^a-z0-9\s]/g,'').trim();
+
+    // Contabilizar preguntas
+    const questions = Array.from(document.querySelectorAll('.q'));
+    const total = questions.length; // 21
+    document.getElementById('totalCount').textContent = total;
+
+    const updateProgress = () => {
+      let answered = 0;
+      for (const q of questions){
+        const type = q.dataset.type;
+        if (type === 'mc'){
+          const checked = q.querySelector('input[type="radio"]:checked');
+          if (checked) answered++;
+        } else {
+          const val = q.querySelector('input[type="text"]').value.trim();
+          if (val) answered++;
+        }
+      }
+      document.getElementById('answeredCount').textContent = answered;
+      const pct = Math.round((answered/total)*100);
+      document.getElementById('progressBar').style.width = pct + '%';
+      return answered;
+    };
+
+    document.addEventListener('input', updateProgress);
+    updateProgress();
+
+    const showToast = (msg) => {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.style.display='block';
+      setTimeout(()=> t.style.display='none', 2200);
+    };
+
+    document.getElementById('finalizarBtn').addEventListener('click', () => {
+      const answered = updateProgress();
+      if (answered < total){
+        showToast('Responde todas las preguntas antes de finalizar.');
+        return;
+      }
+
+      // Corrección
+      let correct = 0;
+      for (const q of questions){
+        const type = q.dataset.type;
+        const ans = (q.dataset.answer||'').split('|').map(strip);
+        if (type === 'mc'){
+          const checked = q.querySelector('input[type="radio"]:checked');
+          if (checked && strip(checked.value) === strip(ans[0])) correct++;
+        } else {
+          const val = q.querySelector('input[type="text"]').value;
+          const sVal = strip(val);
+          if (ans.some(a => sVal.includes(a))) correct++;
+        }
+      }
+
+      // Ponderación: todas las preguntas valen lo mismo y se escalan a 100.
+      const percent = (correct / total) * 100;
+      const nota10 = percent / 10; // escala 0–10
+
+      let categoria = 'Suspenso';
+      if (nota10 >= 8) categoria = 'Sobresaliente';
+      else if (nota10 >= 7) categoria = 'Notable';
+      else if (nota10 >= 5) categoria = 'Aprobado';
+
+      // Mostrar resultados
+      document.getElementById('scorePercent').textContent = Math.round(percent) + '%';
+      document.getElementById('scoreTen').textContent = nota10.toFixed(1);
+      document.getElementById('categoria').textContent = categoria;
+      document.getElementById('aciertos').textContent = `${correct}/${total}`;
+
+      const modal = document.getElementById('resultModal');
+      modal.style.display = 'flex';
+    });
+
+    // Cerrar modal al hacer click fuera
+    document.querySelector('.result-backdrop').addEventListener('click', ()=>{
+      document.getElementById('resultModal').style.display='none';
+    });
+  </script>
+</body>
+</html>
