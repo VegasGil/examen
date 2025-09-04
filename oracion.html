@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>La Oración Cristiana — Curso Interactivo</title>
+  <style>
+    :root{
+      --bg1:#0b1020; --bg2:#11193a;
+      --card: rgba(255,255,255,.06);
+      --card-2: rgba(255,255,255,.10);
+      --text:#e7ebf3; --muted:#a7b0c6;
+      --brand:#ffd166; /* dorado suave */
+      --accent:#5fb7ff; --accent-2:#22c55e;
+      --danger:#ef4444;
+      --radius:18px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; color:var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:
+        radial-gradient(1200px 600px at 0% -20%, rgba(95,183,255,.25), transparent 60%),
+        radial-gradient(1200px 600px at 100% 10%, rgba(255,209,102,.20), transparent 60%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+    }
+
+    /* Header fijo (logo izquierda, enlace derecha) */
+    .topbar{
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(7,12,26,.65);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .topbar-inner{max-width:1100px; margin:0 auto; padding:12px 16px; display:flex; align-items:center; justify-content:space-between;}
+    .brand{display:flex; align-items:center; gap:12px}
+    .logo{
+      width:42px; height:42px; border-radius:50%;
+      display:grid; place-items:center; color:#0b1220; font-weight:900;
+      background: conic-gradient(from 0deg, var(--brand), #fff0, var(--brand));
+      box-shadow: var(--shadow);
+      border:1px solid rgba(255,255,255,.22);
+    }
+    .brand h1{font-size:16px; margin:0}
+    .link{color:var(--text); text-decoration:none; font-weight:700; padding:10px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.05)}
+    .link:hover{background:rgba(255,255,255,.12)}
+
+    /* Barra de progreso fija y delgada (estilo móvil) */
+    .progress-fixed{
+      position: fixed; top: 62px; left: 0; right: 0; z-index: 70;
+      background: rgba(255,255,255,.06);
+      border-top: 1px solid rgba(255,255,255,.08);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      backdrop-filter: blur(6px);
+    }
+    .progress-inner{
+      max-width:1100px; margin:0 auto; padding:8px 16px; display:flex; gap:12px; align-items:center;
+    }
+    .bar{
+      flex:1; height:8px; background: rgba(255,255,255,.10); border-radius:999px; overflow:hidden;
+    }
+    .bar > span{
+      display:block; height:100%; width:0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width .25s ease;
+    }
+    .bar-label{font-size:12px; color:var(--muted)}
+    .bar-label strong{color:var(--brand)}
+
+    main{max-width:1100px; margin:120px auto 120px; padding:0 16px;}
+    .hero{background:var(--card); border:1px solid rgba(255,255,255,.10); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow)}
+    .hero h2{margin:0 0 6px; font-size:26px}
+    .hero p{margin:0; color:var(--muted)}
+
+    .grid{display:grid; grid-template-columns:1fr; gap:18px; margin-top:18px}
+    @media (min-width: 900px){ .grid{grid-template-columns:1fr 1fr} }
+
+    .card{background:var(--card); border:1px solid rgba(255,255,255,.10); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow)}
+    .section-title{display:flex; align-items:center; gap:10px; margin-bottom:6px}
+    .pill{padding:6px 10px; border-radius:999px; font-size:12px; background: rgba(255,209,102,.18); border:1px solid rgba(255,209,102,.35); color:#ffe3a1}
+    .card h3{margin:0}
+    .content{color:#eaf0ff; line-height:1.6}
+    .content ul{margin:.2rem 0 .6rem; padding-left:1.1rem}
+    .content p{margin:.2rem 0 .6rem}
+
+    .quiz{margin-top:12px; padding-top:12px; border-top:1px dashed rgba(255,255,255,.14)}
+    .q{margin:12px 0; padding:12px; background:var(--card-2); border-radius:14px; border:1px solid rgba(255,255,255,.1)}
+    .q h4{margin:0 0 8px; font-size:15px}
+    .options{display:grid; gap:6px}
+    .q label{display:flex; gap:10px; align-items:flex-start; padding:8px 10px; border:1px solid rgba(255,255,255,.12); border-radius:12px; cursor:pointer}
+    .q input[type="text"]{width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.06); color:var(--text)}
+
+    /* Botón Finalizar fijo (abajo) */
+    .floating{
+      position: fixed; right:16px; bottom:16px; z-index:80; display:flex; gap:10px; align-items:center;
+      background: rgba(7,12,26,.65); border:1px solid rgba(255,255,255,.10); padding:10px; border-radius:14px; backdrop-filter: blur(8px);
+    }
+    .btn{
+      padding:14px 18px; border-radius:14px; font-weight:900; letter-spacing:.3px; text-transform:uppercase; border:none; cursor:pointer; box-shadow:var(--shadow);
+      background: linear-gradient(90deg, var(--brand), #fff); color:#0b1220;
+    }
+    .btn:disabled{opacity:.5; cursor:not-allowed}
+
+    .toast{position:fixed; left:50%; transform:translateX(-50%); bottom:90px; background:rgba(7,12,26,.95); border:1px solid rgba(255,255,255,.12); padding:12px 14px; border-radius:12px; display:none; z-index:90}
+
+    .result-modal{position:fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:99}
+    .backdrop{position:absolute; inset:0; background:rgba(5,10,22,.65); backdrop-filter: blur(4px)}
+    .result-card{position:relative; z-index:1; width:min(720px,92vw); background:var(--card); border:1px solid rgba(255,255,255,.12); border-radius:22px; padding:22px; box-shadow:var(--shadow)}
+    .result-card h3{margin-top:0}
+    .result-grid{display:grid; grid-template-columns: repeat(4, 1fr); gap:12px}
+    @media (max-width: 760px){ .result-grid{grid-template-columns:1fr 1fr} }
+    .kpi{background:var(--card-2); border:1px solid rgba(255,255,255,.12); border-radius:16px; padding:14px; text-align:center}
+    .kpi .big{font-size:34px; font-weight:900}
+    .kpi p{margin:6px 0 0; color:var(--muted)}
+    .footer{margin:28px 0 12px; text-align:center; color:var(--muted); font-size:12px}
+  </style>
+</head>
+<body>
+
+  <!-- Encabezado -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo" aria-label="Logo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0b1220" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2v20M5 7h14"/>
+          </svg>
+        </div>
+        <h1>Discipulado — La Oración Cristiana</h1>
+      </div>
+      <a class="link" href="#" title="Regresar al discipulado">Regresar al discipulado</a>
+    </div>
+  </header>
+
+  <!-- Barra de progreso fija -->
+  <div class="progress-fixed" role="status" aria-label="Progreso">
+    <div class="progress-inner">
+      <div class="bar"><span id="progressBar"></span></div>
+      <div class="bar-label">
+        <strong id="answeredCount">0</strong>/<span id="totalCount">0</span> respondidas
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <h2>La Oración Cristiana: Conociendo a Dios Íntimamente</h2>
+      <p>Lee cada tema y responde sus preguntas (5 de opción múltiple + 2 de completar). Al final, presiona <strong>Finalizar</strong> para ver tu calificación.</p>
+    </section>
+
+    <div class="grid">
+      <!-- ===================== TEMA 1 ===================== -->
+      <article class="card" id="tema1">
+        <div class="section-title">
+          <span class="pill">Tema 1</span>
+          <h3>¿Qué es la oración? — Fundamentos</h3>
+        </div>
+        <div class="content">
+          <ul>
+            <li><strong>Relación íntima</strong> entre Dios y yo. <em>Yadá</em> (hebreo): intimidad espiritual (Dn 11:32).</li>
+            <li>Sal 25:14: comunión íntima con los que le temen.</li>
+            <li>La oración es al espíritu como la respiración al cuerpo (Job 33:4; Sal 42:1–2).</li>
+            <li>¿Por qué orar? Comunión con Dios (Sal 25:14), rechazar el mal (Pr 8:13), recibir ayuda divina (1 R 18:37–38; 1 S 7:9–10; 2 Co 1:8–11).</li>
+            <li>¿Cuándo orar? Velar (Lc 21:36), con esperanza (Ro 12:12), perseverancia (Col 4:2), sin cesar (1 Ts 5:17), en todo lugar (1 Tim 2:8).</li>
+            <li>Ejemplos: Abraham (Gn 12:7–8), Isaac (Gn 24:63), Daniel (Dn 6:10), Jesús (Lc 22:39).</li>
+            <li>Vida de oración de Jesús: Mr 1:32–35; Lc 3:21–22; 6:12–16; 5:15–16; Mt 14:23; 26:36–44; 1 Jn 2:6.</li>
+            <li>¿Cómo orar? Alabanza y acción de gracias (1 Ts 5:18; Ef 5:20), confesión e intercesión (Stg 5:16; Is 59:2; 1 Jn 1:9), súplica y petición (Stg 5:16; Fil 4:6). La <strong>actitud</strong> del corazón es clave.</li>
+          </ul>
+        </div>
+
+        <div class="quiz" data-section="1">
+          <!-- 5 test -->
+          <div class="q" data-type="mc" data-answer="C">
+            <h4>1) “Yadá” en Daniel 11:32 se relaciona con…</h4>
+            <div class="options">
+              <label><input type="radio" name="t1q1" value="A"> A) Conocimiento intelectual</label>
+              <label><input type="radio" name="t1q1" value="B"> B) Ritos externos</label>
+              <label><input type="radio" name="t1q1" value="C"> C) Intimidad espiritual</label>
+              <label><input type="radio" name="t1q1" value="D"> D) Silencio absoluto</label>
+            </div>
+          </div>
+          <div class="q" data-type="mc" data-answer="A">
+            <h4>2) Según Salmo 25:14, Dios comparte su comunión íntima con…</h4>
+            <div class="options">
+              <label><input type="radio" name="t1q2" value="A"> A) Los que le temen</label>
+              <label><input type="radio" name="t1q2" value="B"> B) Los poderosos</label>
+              <label><input type="radio" name="t1q2" value="C"> C) Quien más pide</label>
+              <label><input type="radio" name="t1q2" value="D"> D) Sólo profetas</label>
+            </div>
+          </div>
+          <div class="q" data-type="mc" data-answer="B">
+            <h4>3) La oración es al espíritu lo que __________ al cuerpo.</h4>
+            <div class="options">
+              <label><input type="radio" name="t1q3" value="A"> A) El descanso</label>
+              <label><input type="radio" name="t1q3" value="B"> B) La respiración</label>
+              <label><input type="radio" name="t1q3" value="C"> C) El alimento</label>
+              <label><input type="radio" name="t1q3" value="D"> D) El ejercicio</label>
+            </div>
+          </div>
+          <div class="q" data-type="mc" data-answer="D">
+            <h4>4) “Orar sin cesar” se encuentra en…</h4>
+            <div class="options">
+              <label><input type="radio" name="t1q4" value="A"> A) Romanos 12:12</label>
+              <label><input type="radio" name="t1q4" value="B"> B) Colosenses 4:2</label>
+              <label><input type="radio" name="t1q4" value="C"> C) 1 Timoteo 2:8</label>
+              <label><input type="radio" name="t1q4" value="D"> D) 1 Tesalonicenses 5:17</label>
+            </div>
+          </div>
+          <div class="q" data-type="mc" data-answer="A">
+            <h4>5) Jesús nos modela la oración en…</h4>
+            <div class="options">
+              <label><input type="radio" name="t1q5" value="A"> A) Madrugada, lugares solitarios y decisiones clave</label>
+              <label><input type="radio" name="t1q5" value="B"> B) Sólo en el templo</label>
+              <label><input type="radio" name="t1q5" value="C"> C) Únicamente antes de comer</label>
+              <label><input type="radio" name="t1q5" value="D"> D) En festividades</label>
+            </div>
+          </div>
+          <!-- 2 completar -->
+          <div class="q" data-type="text" data-answer="intimidad|relacion|relación">
+            <h4>6) Completa: “La oración es una __________ con Dios”.</h4>
+            <input type="text" name="t1q6" placeholder="Escribe aquí" />
+          </div>
+          <div class="q" data-type="text" data-answer="alabanza|accion de gracias|acción de gracias">
+            <h4>7) Nombra una de las actitudes: __________ y __________ a Dios.</h4>
+            <input type="text" name="t1q7" placeholder="Escribe aquí" />
+          </div>
+        </div>
+      </article>
+
+      <!-- ===================== TEMA 2 ===================== -->
+      <article class="card" id="tema2">
+        <div class="section-title">
+          <span class="pill">Tema 2</span>
+          <h3>Confesión e Intercesión — Canal y Misión</h3>
+        </div>
+        <div class="content">
+          <ul>
+            <li><strong>Confesión</strong>: el canal hacia Dios debe estar libre de pecado (1 Jn 1:9; Pr 28:13; Sal 32:5).</li>
+            <li><strong>Intercesión</strong>: invocar bendición para otros (1 Tim 2:1; Job 42:10; Núm 6:24–26).</li>
+            <li>El <strong>Espíritu Santo guía</strong> en la intercesión (Ro 8:26–27; Jn 14:26).</li>
+            <li>La intercesión <strong>resiste lo malo y libera</strong> a cautivos (Ef 6:12; Is 59:16; 2 Co 10:4).</li>
+            <li>Obra de rescate de Dios (Col 1:13; Jn 10:10; Hch 12:5).</li>
+            <li>El Espíritu ayuda cuando no sabemos orar (Zac 12:10; Mt 10:20; Ef 6:18).</li>
+          </ul>
+        </div>
+
+        <div class="quiz" data-section="2">
+          <!-- 5 test -->
+          <div class="q" data-type="mc" data-answer="C">
+            <h4>1) Según 1 Juan 1:9, ¿qué hace Dios cuando confesamos?</h4>
+            <div class="options">
+              <label><input type="radio" name="t2q1" value="A"> A) Nos castiga</label>
+              <label><input type="radio" name="t2q1" value="B"> B) Nos ignora</label>
+              <label><input type="radio" name="t2q1" value="C"> C) Perdona y limpia</label>
+              <label><input type="radio" name="t2q1" value="D"> D) Demora la respuesta</label>
+            </div>
+          </div>
+          <div class="q" data-type="mc" data-answer="B">
+            <h4>2) Proverbios 28:13 afirma que prospera el que…</h4>
+            <div class="options">
+              <label><input type="radio" name="t2q2" value="A"> A) Encubre sus pecados</label>
+              <label><input type="radio" name="t2q2" value="B"> B) Los confiesa y se aparta</label>
+              <label><input type="radio" name="t2q2" value="C"> C) Ayuna más</label>
+              <label><input type="radio" name="t2q2" value="D"> D) Da limosnas</label>
+            </div>
+          </div>
+          <div class="q" data-type="mc" data-answer="A">
+            <h4>3) Interceder es principalmente…</h4>
+            <div class="options">
+              <label><input type="radio" name="t2q3" value="A"> A) Orar por otros</label>
+              <label><input type="radio" name="t2q3" value="B"> B) Juzgar a otros</label>
+              <label><input type="radio" name="t2q3" value="C"> C) Informar a Dios</label>
+              <label><input type="radio" name="t2q3" value="D"> D) Sustituir la fe</label>
+            </div>
+          </div>
+          <div class="q" data-type="mc" data-answer="D">
+            <h4>4) ¿Quién nos ayuda a orar cuando no sabemos cómo?</h4>
+            <div class="options">
+              <label><input type="radio" name="t2q4" value="A"> A) Los ángeles</label>
+              <label><input type="radio" name="t2q4" value="B"> B) Los ancianos</label>
+              <label><input type="radio" name="t2q4" value="C"> C) Los amigos</label>
+              <label><input type="radio" name="t2q4" value="D"> D) El Espíritu Santo</label>
+            </div>
+          </div>
+          <div class="q" data-type="mc" data-answer="B">
+            <h4>5) Según Efesios 6:12, nuestra lucha es contra…</h4>
+            <div class="options">
+              <label><input type="radio" name="t2q5" value="A"> A) Sangre y carne</label>
+              <label><input type="radio" name="t2q5" value="B"> B) Potestades y huestes de maldad</label>
+              <label><input type="radio" name="t2q5" value="C"> C) Costumbres</label>
+              <label><input type="radio" name="t2q5" value="D"> D) Nosotros mismos</label>
+            </div>
+          </div>
+          <!-- 2 completar -->
+          <div class="q" data-type="text" data-answer="confesion|confesión">
+            <h4>6) Completa: “La __________ es el canal hacia Dios y debe estar libre de pecado”.</h4>
+            <input type="text" name="t2q6" placeholder="Escribe aquí" />
+          </div>
+          <div class="q" data-type="text" data-answer="intercesion|intercesión">
+            <h4>7) Completa: “__________ es invocar la bendición de Dios en favor de otros”.</h4>
+            <input type="text" name="t2q7" placeholder="Escribe aquí" />
+          </div>
+        </div>
+      </article>
+
+      <!-- ===================== TEMA 3 ===================== -->
+      <article class="card" id="tema3">
+        <div class="section-title">
+          <span class="pill">Tema 3</span>
+          <h3>Súplica, Petición y la Comunicación del Corazón</h3>
+        </div>
+        <div class="content">
+          <ul>
+            <li><strong>Súplica</strong>: oración con urgencia y perseverancia hasta que Dios resuelva (Stg 5:16; Fil 4:6; Sal 34:17).</li>
+            <li>No depende de elocuencia; la autoridad proviene de la relación con Dios.</li>
+            <li><strong>Peticiones</strong>: presentar necesidades personales con confianza y equilibrio (Mt 7:7–8; Jn 16:24; 1 Jn 5:14–15).</li>
+            <li><strong>Comunicación del corazón</strong>: más que palabras; incluye silencio, adoración, rendición (Ro 8:26; Hab 2:20; Sal 119:11).</li>
+            <li><strong>Nivel más alto</strong> de la oración: comunión silenciosa; el Espíritu y nuestro espíritu se unen; la Palabra nos habla.</li>
+          </ul>
+        </div>
+
+        <div class="quiz" data-section="3">
+          <!-- 5 test -->
+          <div class="q" data-type="mc" data-answer="C">
+            <h4>1) La súplica se caracteriza por…</h4>
+            <div class="options">
+              <label><input type="radio" name="t3q1" value="A"> A) Discursos elocuentes</label>
+              <label><input type="radio" name="t3q1" value="B"> B) Ritos complejos</label>
+              <label><input type="radio" name="t3q1" value="C"> C) Urgencia y perseverancia</label>
+              <label><input type="radio" name="t3q1" value="D"> D) Emoción intensa</label>
+            </div>
+          </div>
+          <div class="q" data-type="mc" data-answer="A">
+            <h4>2) “Pedid y se os dará” está en…</h4>
+            <div class="options">
+              <label><input type="radio" name="t3q2" value="A"> A) Mateo 7:7–8</label>
+              <label><input type="radio" name="t3q2" value="B"> B) Juan 16:24</label>
+              <label><input type="radio" name="t3q2" value="C"> C) 1 Juan 5:14–15</label>
+              <label><input type="radio" name="t3q2" value="D"> D) Filipenses 4:6</label>
+            </div>
+          </div>
+          <div class="q" data-type="mc" data-answer="D">
+            <h4>3) La clave de la petición es…</h4>
+            <div class="options">
+              <label><input type="radio" name="t3q3" value="A"> A) Repetir fórmulas</label>
+              <label><input type="radio" name="t3q3" value="B"> B) Hablar fuerte</label>
+              <label><input type="radio" name="t3q3" value="C"> C) Elegir bien palabras</label>
+              <label><input type="radio" name="t3q3" value="D"> D) Conocer y confiar en Dios</label>
+            </div>
+          </div>
+          <div class="q" data-type="mc" data-answer="B">
+            <h4>4) La oración como comunicación profunda incluye…</h4>
+            <div class="options">
+              <label><input type="radio" name="t3q4" value="A"> A) Sólo pedir</label>
+              <label><input type="radio" name="t3q4" value="B"> B) Escuchar en silencio y rendirse</label>
+              <label><input type="radio" name="t3q4" value="C"> C) Debatir</label>
+              <label><input type="radio" name="t3q4" value="D"> D) Reglas rígidas</label>
+            </div>
+          </div>
+          <div class="q" data-type="mc" data-answer="C">
+            <h4>5) “La oración eficaz del justo puede mucho” está en…</h4>
+            <div class="options">
+              <label><input type="radio" name="t3q5" value="A"> A) Salmo 34:17</label>
+              <label><input type="radio" name="t3q5" value="B"> B) 1 Juan 5:14</label>
+              <label><input type="radio" name="t3q5" value="C"> C) Santiago 5:16</label>
+              <label><input type="radio" name="t3q5" value="D"> D) Romanos 8:26</label>
+            </div>
+          </div>
+          <!-- 2 completar -->
+          <div class="q" data-type="text" data-answer="suplicaa|suplicar|súplica|ruego">
+            <h4>6) Completa: La __________ es insistente y continua hasta que Dios resuelve.</h4>
+            <input type="text" name="t3q6" placeholder="Escribe aquí" />
+          </div>
+          <div class="q" data-type="text" data-answer="escuchar|silencio|comunicacion del corazon|comunicación del corazón">
+            <h4>7) Completa: Orar también es __________ y rendirme ante Dios.</h4>
+            <input type="text" name="t3q7" placeholder="Escribe aquí" />
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <p class="footer">© Tu Iglesia — Discipulado. Criterio: Aprobado ≥ 5 · Notable ≥ 7 · Sobresaliente ≥ 8</p>
+  </main>
+
+  <!-- Botón Finalizar fijo -->
+  <div class="floating">
+    <button id="finalizarBtn" class="btn">Finalizar</button>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">Responde todas las preguntas antes de finalizar.</div>
+
+  <!-- Modal Resultado -->
+  <div class="result-modal" id="resultModal" aria-modal="true" role="dialog">
+    <div class="backdrop"></div>
+    <div class="result-card">
+      <h3>Resultado</h3>
+      <div class="result-grid">
+        <div class="kpi"><div class="big" id="scorePercent">0%</div><p>Puntuación (0–100)</p></div>
+        <div class="kpi"><div class="big" id="scoreTen">0.0</div><p>Nota (0–10)</p></div>
+        <div class="kpi"><div class="big" id="categoria">—</div><p>Categoría</p></div>
+        <div class="kpi"><div class="big" id="aciertos">0/0</div><p>Aciertos</p></div>
+      </div>
+      <p style="margin-top:10px; color:var(--muted)">Aprobado ≥ 5.0 · Notable ≥ 7.0 · Sobresaliente ≥ 8.0</p>
+    </div>
+  </div>
+
+  <script>
+    /* ===== Utilidades ===== */
+    const strip = (s='') =>
+      s.toLowerCase()
+       .normalize('NFD').replace(/\p{Diacritic}/gu,'')
+       .replace(/[^a-z0-9\s]/g,'').trim();
+
+    /* ===== Contar preguntas y preparar progreso ===== */
+    const questions = Array.from(document.querySelectorAll('.q'));
+    const total = questions.length; // 21
+    const answeredEl = document.getElementById('answeredCount');
+    const totalEl = document.getElementById('totalCount');
+    const barEl = document.getElementById('progressBar');
+    totalEl.textContent = total;
+
+    const isAnswered = (q) => {
+      const type = q.dataset.type;
+      if (type === 'mc') {
+        return !!q.querySelector('input[type="radio"]:checked');
+      } else {
+        const val = q.querySelector('input[type="text"]').value.trim();
+        return val.length > 0;
+      }
+    };
+
+    const updateProgress = () => {
+      const answered = questions.reduce((acc,q)=> acc + (isAnswered(q)?1:0), 0);
+      answeredEl.textContent = answered;
+      const pct = Math.round((answered/total)*100);
+      barEl.style.width = pct + '%';
+      return answered;
+    };
+
+    document.addEventListener('input', updateProgress);
+    updateProgress();
+
+    /* ===== Toast ===== */
+    const showToast = (msg) => {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.style.display='block';
+      setTimeout(()=> t.style.display='none', 2200);
+    };
+
+    /* ===== Corrección y resultado ===== */
+    document.getElementById('finalizarBtn').addEventListener('click', () => {
+      const answered = updateProgress();
+      if (answered < total){
+        showToast('Responde todas las preguntas antes de finalizar.');
+        return;
+      }
+
+      let correct = 0;
+      for (const q of questions){
+        const type = q.dataset.type;
+        const ans = (q.dataset.answer||'').split('|').map(strip).filter(Boolean);
+
+        if (type === 'mc'){
+          const checked = q.querySelector('input[type="radio"]:checked');
+          if (checked && strip(checked.value) === ans[0]) correct++;
+        } else {
+          const val = strip(q.querySelector('input[type="text"]').value);
+          // Acepta si incluye cualquiera de las respuestas (tolerante)
+          if (ans.some(a => val.includes(a))) correct++;
+        }
+      }
+
+      const percent = (correct / total) * 100;
+      const nota10 = percent / 10;
+      let categoria = 'Suspenso';
+      if (nota10 >= 8) categoria = 'Sobresaliente';
+      else if (nota10 >= 7) categoria = 'Notable';
+      else if (nota10 >= 5) categoria = 'Aprobado';
+
+      // Mostrar modal
+      document.getElementById('scorePercent').textContent = Math.round(percent) + '%';
+      document.getElementById('scoreTen').textContent = nota10.toFixed(1);
+      document.getElementById('categoria').textContent = categoria;
+      document.getElementById('aciertos').textContent = `${correct}/${total}`;
+
+      document.getElementById('resultModal').style.display = 'flex';
+    });
+
+    // Cerrar modal al hacer click en el fondo
+    document.querySelector('.backdrop').addEventListener('click', ()=>{
+      document.getElementById('resultModal').style.display='none';
+    });
+  </script>
+</body>
+</html>
